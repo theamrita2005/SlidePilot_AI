@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SlidePilot AI — Presentation</title>
+    <link rel="stylesheet" href="present.css" />
+  </head>
+  <body>
+    <header class="present-toolbar"><div class="file-title"><span class="brand-icon">AI</span><span id="title">SlidePilot AI</span></div><div class="toolbar-actions"><span class="display-hint">Move this window to the projector screen</span><button id="fullscreen" title="Full screen">⛶</button><button id="close" title="Close presentation">×</button></div></header>
+    <main id="stage"><div class="empty"><span class="empty-logo">AI</span><h1>Presentation display</h1><p>Choose a PowerPoint or PDF from the dashboard to show it here.</p></div></main>
+    <div class="paused-overlay hidden" id="pausedOverlay"><span>Ⅱ</span><strong>Presentation paused</strong></div>
+    <nav class="slide-controls hidden" id="slideControls" aria-label="Slide navigation"><button id="previous" aria-label="Previous slide">←</button><span id="pageCount">1 / 1</span><button id="next" aria-label="Next slide">→</button></nav>
+    <div class="loading hidden" id="loading">Opening presentation…</div>
+    <script type="module" src="present.js"></script>
+  </body>
+</html>

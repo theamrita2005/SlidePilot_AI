@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101827" />
+    <title>SlidePilot AI — Presentation Assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="presenter-console.css" />
+    <link rel="stylesheet" href="pan-controls.css" />
+    <link rel="stylesheet" href="dashboard-overrides.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-top"><div class="brand"><span class="brand-icon">AI</span><span>SlidePilot AI</span></div><div class="welcome-actions"><button class="login-link" id="showLogin" type="button">Log in</button><button class="theme-button" id="welcomeTheme" aria-label="Toggle theme">☼</button></div></div>
+        <div class="welcome-content">
+          <div class="eyebrow"><span class="pulse"></span> YOUR PRESENTATION, IN YOUR HANDS</div>
+          <h1>Present with<br /><span>confidence.</span></h1>
+          <button class="primary-button" id="enterDashboard">Open your dashboard <span>→</span></button>
+          <div class="welcome-points"><span>◉ &nbsp; Voice commands</span><span>◉ &nbsp; PPTX &amp; PDF</span></div>
+        </div>
+        <div class="welcome-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="slide-card"><div class="slide-label">YOUR NEXT SLIDE</div><div class="slide-line line-long"></div><div class="slide-line"></div><div class="slide-chart"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="art-chip chip-one">✦ &nbsp; Ready when you are</div><div class="art-chip chip-two">◉ &nbsp; Voice enabled</div></div>
+        <div class="login-overlay hidden" id="loginPanel" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+          <section class="login-card">
+            <button class="login-close" id="closeLogin" type="button" aria-label="Close login">×</button>
+            <span class="login-kicker">SLIDEPILOT AI</span>
+            <h2 id="loginTitle">Log in</h2>
+            <p class="login-description">Use your local SlidePilot account.</p>
+            <button class="google-signin" id="googleSignIn" type="button"><span class="google-mark" aria-hidden="true">G</span><span>Continue with Google</span></button>
+            <div class="login-divider"><span>or continue with email</span></div>
+            <form id="loginForm">
+              <label class="login-name-field hidden" id="loginNameField">Your name<input id="loginName" type="text" autocomplete="name" /></label>
+              <label>Email address<input id="loginEmail" type="email" autocomplete="username" required /></label>
+              <label>Password<input id="loginPassword" type="password" autocomplete="current-password" minlength="8" required /></label>
+              <button class="primary-button login-submit" id="loginSubmit" type="submit">Log in <span>→</span></button>
+            </form>
+            <p class="login-status" id="loginStatus" role="status"></p>
+            <button class="login-mode-toggle" id="loginModeToggle" type="button">Sign up with email</button>
+          </section>
+        </div>
+      </section>
+
+      <section class="dashboard-screen hidden" id="dashboardScreen">
+        <aside class="sidebar">
+          <button class="brand sidebar-brand" id="backHome" type="button"><span class="brand-icon">AI</span><span>SlidePilot AI<small>Presentation Assistant</small></span></button>
+          <nav class="side-nav" aria-label="Main navigation">
+            <button class="nav-item active" data-page="dashboardPage"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span> Dashboard</button>
+            <button class="nav-item" data-page="settingsPage"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9z"/></svg></span> Settings</button>
+            <button class="nav-item" data-page="profilePage"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span> Profile</button>
+            <button class="nav-item" data-page="helpPage"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.8c-1.1 1-1.9 1.3-1.9 3m0 3h.01"/></svg></span> Help &amp; Support</button>
+          </nav>
+          <div class="side-promo"><span>✦</span><strong>Present smarter<br />with SlidePilot AI</strong><button type="button" data-page="voicePage">Learn more <span>→</span></button></div>
+          <div class="side-bottom"><div class="profile-card"><span class="profile-avatar">A</span><span class="profile-copy"><strong>Amrita Das</strong><small><i></i> Online</small></span><button class="profile-settings" data-page="settingsPage" type="button" aria-label="Settings">⚙</button></div></div>
+        </aside>
+        <div class="dashboard-main">
+          <div class="dashboard-waves" aria-hidden="true"><svg viewBox="0 0 1367 900" preserveAspectRatio="none"><defs><linearGradient id="waveBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00d4ff" stop-opacity=".62"/><stop offset="1" stop-color="#1266ff" stop-opacity=".08"/></linearGradient><linearGradient id="wavePurple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a82cff" stop-opacity=".08"/><stop offset="1" stop-color="#883cff" stop-opacity=".6"/></linearGradient></defs><path class="wave-light" d="M0 585 C190 540 320 700 500 610 C660 530 715 370 900 430 C1080 490 1190 300 1367 345 L1367 0 L0 0 Z"/><path class="wave-dark-blue" fill="url(#waveBlue)" d="M0 255 C180 190 330 335 520 270 C700 210 760 110 930 168 C1110 230 1225 88 1367 130 L1367 235 C1220 190 1110 325 930 265 C760 215 700 330 520 365 C330 425 180 275 0 350 Z"/><path class="wave-dark-purple" fill="url(#wavePurple)" d="M0 320 C200 245 330 410 535 340 C715 278 780 180 955 230 C1125 278 1230 165 1367 205 L1367 320 C1235 278 1135 393 955 345 C780 300 720 398 535 450 C330 515 190 360 0 425 Z"/><path class="wave-lower" d="M0 700 C160 630 260 760 390 760 C515 760 585 650 710 660 C810 670 875 770 1040 760 L0 900 Z"/></svg></div>
+          <header class="topbar"><div class="mobile-brand"><span class="brand-icon">AI</span> SlidePilot AI</div><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m16 16 4.2 4.2"/></svg><input id="presentationSearch" type="search" placeholder="Search presentations…" aria-label="Search presentations" /></label><div class="top-actions"><span class="local-label"><i></i> On this computer</span><div class="theme-switch" role="group" aria-label="Choose color theme"><button id="setLightTheme" type="button" aria-label="Light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m17.1-7.1-1.4 1.4M6.3 17.7l-1.4 1.4m14.2 0-1.4-1.4M6.3 6.3 4.9 4.9"/></svg></button><button id="setDarkTheme" type="button" aria-label="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 15.5A8.5 8.5 0 0 1 8.5 3.2 8.8 8.8 0 1 0 20.8 15.5z"/></svg></button></div></div></header>
+          <div class="page-content dashboard-expanded" id="pageContent">
+            <section class="page-view active" id="dashboardPage">
+            <div class="welcome-heading"><div><div class="eyebrow">YOUR PRESENTATION SPACE <span class="eyebrow-rule"></span></div><h2>Ready when <span>you are.</span></h2><p>Bring in a presentation and let SlidePilot handle the flow.</p></div><div class="heading-mark" aria-hidden="true"><svg class="hero-slide-art" viewBox="0 0 500 280"><defs><linearGradient id="slideFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#16caff"/><stop offset="1" stop-color="#4658ff"/></linearGradient><linearGradient id="slideFrame" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#344bff"/><stop offset="1" stop-color="#b82fff"/></linearGradient><filter id="slideGlow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="12"/></filter></defs><g transform="rotate(-8 270 140)"><rect x="96" y="65" width="340" height="174" rx="23" fill="#4a32ff" opacity=".42"/><rect x="76" y="45" width="338" height="174" rx="22" fill="url(#slideFrame)" opacity=".76"/><rect x="103" y="28" width="324" height="172" rx="22" fill="url(#slideGlow)" opacity=".62"/><rect x="117" y="36" width="324" height="172" rx="22" fill="url(#slideFace)" stroke="#8dcaff" stroke-width="2"/><rect x="132" y="52" width="145" height="127" rx="12" fill="#b4a0ff" opacity=".75"/><rect x="145" y="63" width="116" height="100" rx="8" fill="#dce1ff" opacity=".86"/><path d="M154 145l28-27 22 10 34-39" fill="none" stroke="#8e67ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="297" y="70" width="110" height="12" rx="6" fill="#dbe7ff" opacity=".8"/><rect x="297" y="99" width="80" height="10" rx="5" fill="#cbdcff" opacity=".65"/><rect x="297" y="123" width="94" height="10" rx="5" fill="#cbdcff" opacity=".65"/><path d="M236 208h83l22 14H217z" fill="#4c46ff"/><path d="M220 222h124l-9 13H228z" fill="#8d5dff"/></g><path d="M74 62l12 16 16 5-16 6-12 16-5-16-16-6 16-5z" fill="#a98aff"/><path d="M453 179l7 9 10 3-10 4-7 9-4-9-10-4 10-3z" fill="#52a9ff"/></svg></div></div>
+            <section class="action-grid" aria-label="Quick actions">
+              <button class="action-card card-import" data-page="presentationPage"><span class="action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M12 16V3m-5 5 5-5 5 5"/><path d="M8 12h8"/></svg></span><strong>Import a presentation</strong><small>Drop in a PPTX or PDF</small><span class="action-arrow">›</span></button>
+              <button class="action-card card-present" data-page="presentationPage"><span class="action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z" fill="currentColor" stroke="none"/></svg></span><strong>Continue presenting</strong><small>Open a recent presentation</small><span class="action-arrow">›</span></button>
+              <button class="action-card card-voice" data-page="voicePage"><span class="action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></svg></span><strong>Voice commands</strong><small>Navigate hands-free</small><span class="action-arrow">›</span></button>
+            </section>
+            </section>
+            <section class="page-view" id="presentationPage">
+            <section class="presenter-console hidden" id="presenterConsole" aria-live="polite">
+              <div class="console-heading"><div><span class="live-pill"><i></i> PRESENTING</span><div class="console-file-title"><span class="console-file-badge" id="consoleFileType">PDF</span><h3 id="consoleFileName">Presentation</h3></div></div><button class="end-present" id="endPresent">End presentation</button></div>
+              <div class="console-content"><div class="current-slide-card"><span class="console-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h4v4H7zM13 8h4m-4 4h4M7 15h10"/></svg> CURRENT SLIDE</span><strong id="currentSlideTitle">Waiting for slide…</strong><div class="progress-track"><span id="slideProgress"></span></div><small id="consolePageCount">Slide 1 of 1</small></div><div class="speaker-note-card"><span class="console-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 12h8M8 15h5"/></svg> YOUR SPEAKER NOTES</span><p id="speakerNotes">No notes on this slide.</p></div></div>
+              <div class="console-actions"><button class="console-button" id="consolePrevious">← Previous</button><div class="zoom-controls"><button class="console-button" id="consoleZoomOut" aria-label="Zoom out">−</button><button class="console-button" id="consoleZoomReset">Reset zoom</button><button class="console-button" id="consoleZoomIn" aria-label="Zoom in">＋</button></div><div class="pan-controls" aria-label="Pan the zoomed slide"><button id="panLeft" aria-label="Show left side">←</button><button id="panUp" aria-label="Show upper side">↑</button><button id="panDown" aria-label="Show lower side">↓</button><button id="panRight" aria-label="Show right side">→</button></div><button class="console-button console-next" id="consoleNext">Next →</button></div>
+              <div class="voice-row"><button class="voice-button" id="voiceButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4m4-8v12m4-16v20m4-16v12m4-8v4"/></svg><span id="voiceButtonLabel">Start voice controls</span></button><span class="voice-divider" aria-hidden="true"></span><span class="voice-status-mark hidden" id="voiceStatusMark" aria-hidden="true">⚠</span><span id="voiceStatus">Browser voice recognition may need an internet connection.</span><span class="screen-tip" id="screenTip">Projector window is opening…</span></div>
+            </section>
+            <div class="content-grid">
+              <section class="panel import-panel" id="importPanel"><div class="panel-heading"><div><h3>Add a presentation</h3><p>Open PPTX and PDF files stored on this computer.</p></div><span class="panel-symbol">＋</span></div>
+                <label class="drop-zone" id="dropZone" for="fileInput"><span class="upload-icon">⇧</span><strong>Drop a file here</strong><span>or <u>browse your computer</u></span><small>PowerPoint .pptx &nbsp;·&nbsp; PDF</small></label><input id="fileInput" type="file" accept=".pptx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden />
+                <div class="selected-file hidden" id="selectedFile"><span class="file-badge" id="fileBadge">PDF</span><div class="file-info"><strong id="fileName"></strong><small id="fileSize"></small></div><button class="text-button" id="removeFile">Remove</button></div>
+                <button class="primary-button full-button" id="startPresent" disabled>Start presenting <span>→</span></button>
+              </section>
+              <section class="panel recent-panel" id="recentPanel"><div class="panel-heading"><div><h3>Recent presentations</h3><p>Pick up where you left off.</p></div><span class="count-badge" id="recentCount">0</span></div><div class="empty-state" id="emptyState"><span class="empty-icon">▤</span><strong>No presentations yet</strong><span>Files you add will appear here.</span></div><div class="recent-list" id="recentList"></div></section>
+            </div>
+            </section>
+            <section class="page-view" id="voicePage"><section class="panel command-panel" id="quickPanel"><div class="panel-heading"><div><h3>Voice commands</h3><p>Speak naturally while you present.</p></div><span class="mic-mark">♩</span></div><div class="command-list"><div><span class="command-dot">→</span><span>“Next slide” / “Move forward”</span></div><div><span class="command-dot">←</span><span>“Previous slide” / “Go back”</span></div><div><span class="command-dot">#</span><span>“Go to slide five” / “Open thank you page”</span></div><div><span class="command-dot">↻</span><span>“Again” repeats your last command</span></div><div><span class="command-dot">＋</span><span>“Make it bigger” / “Zoom out”</span></div><div><span class="command-dot">⟳</span><span>“Reset zoom” / “Fit the slide”</span></div><div><span class="command-dot">Ⅱ</span><span>“Pause” / “Show the slides again”</span></div></div><div class="command-footnote">Browser voice recognition may use an online service and requires internet access.</div></section></section>
+            <section class="page-view" id="nlpPage"><section class="panel command-panel extra-panel" id="nlpPanel"><div class="panel-heading"><div><h3>NLP topics</h3><p>Natural phrases SlidePilot understands while presenting.</p></div><span class="mic-mark">✧</span></div><div class="topic-grid"><article><strong>Slide navigation</strong><span>“Next slide”, “Go back”, “Open slide five”</span></article><article><strong>Find a slide</strong><span>“Open the thank you page”, “Show the conclusion”</span></article><article><strong>Zoom and focus</strong><span>“Zoom in”, “Show the left side”, “Back to normal”</span></article><article><strong>Repeat and pause</strong><span>“Again”, “Pause”, “Resume presenting”</span></article></div></section></section>
+            <section class="page-view" id="settingsPage"><section class="panel extra-panel" id="settingsPanel"><div class="panel-heading"><div><h3>Settings</h3><p>Choose how SlidePilot looks on this computer.</p></div></div><div class="setting-row"><div><strong>Appearance</strong><small>Switch between light and dark themes.</small></div><div class="setting-actions"><button type="button" data-theme-choice="light">Light theme</button><button type="button" data-theme-choice="dark">Dark theme</button></div></div></section></section>
+            <section class="page-view" id="profilePage"><section class="panel extra-panel" id="profilePanel"><div class="panel-heading"><div><h3>Profile</h3><p>Your local SlidePilot profile.</p></div></div><div class="profile-detail"><span class="profile-avatar">A</span><div><strong>Amrita Das</strong><small>Available on this computer</small></div></div></section></section>
+            <section class="page-view" id="helpPage">
+              <div class="help-center" id="helpPanel">
+                <div class="help-center-top"><div class="help-center-brand"><span class="help-logo">AI</span><strong>SlidePilot AI</strong><span class="help-brand-divider"></span><span>Help Center</span></div><button class="help-home-button" type="button" data-page="dashboardPage">← Dashboard</button></div>
+                <section class="help-hero"><div class="help-eyebrow"><span></span> SLIDEPILOT AI SUPPORT</div><h2>Hi, how can we help?</h2><p>Find answers about importing, presenting, voice commands, and more.</p><label class="help-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="m16 16 4.2 4.2"></path></svg><input id="helpSearchInput" type="search" placeholder="Search using keywords…" aria-label="Search help topics" /></label><div class="help-topics"><span>Explore support topics:</span><button type="button" class="help-topic-chip" data-help-query="PPTX">Import files</button><button type="button" class="help-topic-chip" data-help-query="voice">Voice commands</button><button type="button" class="help-topic-chip" data-help-query="projector">Projector</button><button type="button" class="help-topic-chip" data-help-query="privacy">Privacy</button></div></section>
+                <div class="help-category-grid" id="helpCategoryGrid">
+                  <section class="help-category"><div class="help-category-icon">⇧</div><h3>Getting started</h3><p>Import and prepare your presentation.</p><div class="help-faq-list">
+                    <details class="help-faq"><summary>How do I add a presentation?</summary><p>Open the Presentation page from a dashboard action, then drag in a PPTX or PDF file, or choose “browse your computer.” After the file is selected, choose “Start presenting.”</p></details>
+                    <details class="help-faq"><summary>Can I continue a previous presentation?</summary><p>Yes. Select a file in Recent presentations. Files imported into this browser are saved locally so you can select them again later.</p></details>
+                    <details class="help-faq"><summary>Can I edit slides in SlidePilot?</summary><p>SlidePilot is for presenting, not editing. Your original PowerPoint or PDF stays unchanged.</p></details>
+                  </div></section>
+                  <section class="help-category"><div class="help-category-icon">◉</div><h3>Presenting &amp; voice</h3><p>Navigate slides and control the display.</p><div class="help-faq-list">
+                    <details class="help-faq"><summary>How do I show slides on a projector?</summary><p>Start presenting to open the slide display in a separate window. Keep the presenter controls on your computer, move the slide window to the projector, then use Full screen there.</p></details>
+                    <details class="help-faq"><summary>Which voice commands can I use?</summary><p>Try “Next slide,” “Go back,” “Go to slide five,” “Open thank you page,” “Again,” “Back to normal,” or “Show the right side.” The Voice Commands and NLP Topics pages have more examples.</p></details>
+                    <details class="help-faq"><summary>Why are voice commands not responding?</summary><p>Start voice controls from the presenter console, allow microphone access in your browser, and check that the microphone is not being used by another app. Browser voice recognition may require an internet connection.</p></details>
+                    <details class="help-faq"><summary>How do I reset zoom or move around a slide?</summary><p>Choose “Reset zoom” in the presenter controls or say “Back to normal.” Use the arrow controls or say “Show the left side” or “Show the right side” to move across a zoomed slide.</p></details>
+                  </div></section>
+                  <section class="help-category"><div class="help-category-icon">▤</div><h3>Files &amp; privacy</h3><p>Understand file support and local storage.</p><div class="help-faq-list">
+                    <details class="help-faq"><summary>Which file types are supported?</summary><p>SlidePilot accepts PowerPoint .pptx files and PDF files.</p></details>
+                    <details class="help-faq"><summary>Are my presentation files uploaded?</summary><p>No. Presentation files and their recent-file copies stay in this browser on this computer; SlidePilot does not upload them to a presentation service.</p></details>
+                    <details class="help-faq"><summary>Why does an older recent file ask me to import it again?</summary><p>Recent entries created before local file saving was added only contain the filename. Import that file once to save a local copy for future use.</p></details>
+                    <details class="help-faq"><summary>Does SlidePilot have Google sign-in?</summary><p>The Google option is shown in the login window, but it is not connected yet. Google sign-in needs OAuth setup for this app.</p></details>
+                  </div></section>
+                </div>
+                <p class="help-no-results hidden" id="helpNoResults">No matching help articles. Try another keyword or choose a topic above.</p>
+                <div class="help-contact"><div><strong>Still need help?</strong><span>Start with your presentation controls or review the voice command examples.</span></div><button type="button" data-page="voicePage">Browse voice commands →</button></div>
+              </div>
+            </section>
+            <footer class="dashboard-footer">SLIDEPILOT AI <span>•</span> YOUR FILES STAY ON THIS COMPUTER</footer>
+          </div>
+        </div>
+      </section>
+      <div class="toast hidden" id="toast" role="status"></div>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

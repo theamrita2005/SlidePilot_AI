@@ -1,0 +1,1 @@
+.pan-controls{display:flex;gap:3px}.pan-controls button{width:28px;height:29px;border:1px solid #6679a0;border-radius:7px;background:#263550;color:#e8edfa;font-size:14px;cursor:pointer}.pan-controls button:hover{background:#445a7a}.presenter-console:has(.pan-controls) .screen-tip{min-width:120px}@media(max-width:680px){.pan-controls{order:4}}
